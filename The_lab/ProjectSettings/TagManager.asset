@@ -3,7 +3,9 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 2
-  tags: []
+  tags:
+  - Enemy
+  - Wall
   layers:
   - Default
   - TransparentFX
@@ -52,4 +54,7 @@ TagManager:
     locked: 0
   - name: player
     uniqueID: 3363676485
+    locked: 0
+  - name: Enemy
+    uniqueID: 3260784237
     locked: 0
