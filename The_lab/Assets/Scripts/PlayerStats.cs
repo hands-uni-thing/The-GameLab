@@ -5,8 +5,10 @@ using UnityEngine;
 public class PlayerStats : MonoBehaviour
 {
     // Health is initialized wit 3, decremented per hit.
-    public int health = 3;
-    public int lives = 3;
+    public static int health = 3;
+    public static int lives = 3;
+    public static int score = 0;
+    public static bool hasHeart = false;
 
     private float flickerTime = 0f;
     public float flickerDuration = 0.1f;
