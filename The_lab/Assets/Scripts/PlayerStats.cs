@@ -13,6 +13,7 @@ public class PlayerStats : MonoBehaviour
     public static bool hasHeart = false;
 
     public TextMeshProUGUI scoreUI;
+    public Image healthBar;
 
     private float flickerTime = 0f;
     public float flickerDuration = 0.1f;
@@ -67,6 +68,8 @@ public class PlayerStats : MonoBehaviour
         {
 
             health = health - damage;
+            healthBar.fillAmount = health/3f;
+
             if (health < 0)
                 health = 0;
             if (lives > 0 && health == 0)
@@ -74,7 +77,10 @@ public class PlayerStats : MonoBehaviour
                 FindObjectOfType<LevelManager>().RespawnPlayer(); 
                 // RespawnPlayer must be created in level manager script.
                 health = 3; 
+                healthBar.fillAmount = health/3f;
+
                 --lives;
+
             }
             else if (lives == 0 && health == 0)
             {
