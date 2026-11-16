@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using UnityEngine.UI;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+
 
 public class PlayerStats : MonoBehaviour
 {
@@ -85,6 +87,7 @@ public class PlayerStats : MonoBehaviour
             else if (lives == 0 && health == 0)
             {
                 Debug.Log("GameOver!");
+                SceneManager.LoadScene(4);
                 Destroy(this.gameObject);
             }
             Debug.Log("Player Health: " + health.ToString());
