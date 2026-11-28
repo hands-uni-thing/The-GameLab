@@ -6,6 +6,7 @@ public class EnemyController : MonoBehaviour
 {
     public float maxSpeed = 2;
     public int damage = 1;
+    public int health = 3;
     public SpriteRenderer sr;
     // Start is called before the first frame update
     void Start()
@@ -29,6 +30,22 @@ public class EnemyController : MonoBehaviour
             Flip();
         }
     }
+
+    public void EnemyTakeDamage(int damage)
+    {
+        health -= damage;
+        if (health <= 0)
+        {
+            health = 0;
+        }
+
+        if (health == 0)
+        {
+            Debug.Log("Enemy Died!");
+            Destroy(gameObject);
+        }
+    }
+
     // Update is called once per frame
     void Update()
     {
